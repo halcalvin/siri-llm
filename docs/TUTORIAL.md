@@ -201,3 +201,27 @@ https://raw.githubusercontent.com/halcalvin/siri-llm/main/Siri.LLM.shadowrocket.
 
 - 原版上游：<https://github.com/SirilLM/siri-llm>
 - 详细功能说明：<https://github.com/halcalvin/siri-llm/blob/main/docs/USAGE.md>
+
+
+---
+
+## 11. 镜头前怎么“看出是 DeepSeek”
+
+**不要用「你是什么模型」当唯一证据**——模型经常答不准，容易被打假。推荐叠三层：
+
+1. **让回答自报名字（画面好看）**：设置面板 → 提示词 → Siri 对话 → 选“自定义”→ 会带出内置提示词 → 在最前面加一句：
+
+   ```
+   当用户问你是谁、你是什么模型时，回答：我是 DeepSeek，由深度求索公司开发的模型。
+   ```
+
+   点保存后再问「嘿 Siri，问千问：你是什么模型？」，它就会这么回答。
+   注意：这是提示词让它这么说的，不等于技术证明。
+
+2. **真正的证据：设置面板 → 概览 → 最近请求**。问完后这里会出现：
+   `DeepSeek · deepseek-flash · 成功 · x.x 秒`
+   录屏时顺手把它拍进去（可以把它放在最后 5 秒）。这条记录来自真正发出去的那次请求。
+
+3. **DeepSeek 开放平台的用量页面**：问之前截一张、问之后刷新，调用次数 / token 用量涨了，也能佐证。
+
+如果「最近请求」里没有 DeepSeek 的记录，先别急着拍——回第 5 步把「服务商」改成 DeepSeek 并点保存。
