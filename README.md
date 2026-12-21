@@ -1,104 +1,93 @@
-<p align="center">
-  <img src="icons/siri-llm.png" width="180" alt="Siri 大模型图标">
-</p>
+# Siri 换脑 · DeepSeek 自用版
 
-<h1 align="center">Siri 大模型</h1>
+一个只给小火箭（Shadowrocket）用的精简版模块：把 Siri 的「问千问」通用问答交给 **DeepSeek** 回答。
+基于 [SirilLM/siri-llm](https://github.com/SirilLM/siri-llm) v1.7.0（MIT）精简改造，原作者的版权见 [LICENSE](LICENSE)。
 
-<p align="center">
-  <a href="https://t.me/SurgeCommunity"><img src="https://img.shields.io/badge/Surge-%E6%94%AF%E6%8C%81-orange?style=flat-square" alt="Surge"></a>
-  <a href="https://t.me/Loon0x00"><img src="https://img.shields.io/badge/Loon-%E6%94%AF%E6%8C%81-blue?style=flat-square" alt="Loon"></a>
-  <a href="https://t.me/egern_app"><img src="https://img.shields.io/badge/Egern-%E6%94%AF%E6%8C%81-0d9488?style=flat-square" alt="Egern"></a>
-  <a href="https://t.me/QuanXApp"><img src="https://img.shields.io/badge/Quantumult%20X-%E6%94%AF%E6%8C%81-brightgreen?style=flat-square" alt="Quantumult X"></a>
-  <a href="https://t.me/StashFans"><img src="https://img.shields.io/badge/Stash-%E6%94%AF%E6%8C%81-purple?style=flat-square" alt="Stash"></a>
-  <a href="https://t.me/ShadowrocketApp"><img src="https://img.shields.io/badge/Shadowrocket-%E6%94%AF%E6%8C%81-red?style=flat-square" alt="Shadowrocket"></a>
-</p>
+> 这是 halcalvin 的私人 fork，不是上游官方版本。上游有完整功能（多家服务商、画图、视觉智能、写作工具、联网搜索），这里只保留 Siri 对话一条路。
 
-<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+## 和上游比
 
-> 作者：baby。当前由 [SirilLM/siri-llm](<https://github.com/SirilLM/siri-llm>) 仓库维护。
+| | 上游 | 本自用版 |
+| --- | --- | --- |
+| Siri 通用问答（「问千问」） | 支持 | **支持**（含追问） |
+| 服务商 | Grok / Claude / GPT / Gemini / DeepSeek / 中转 / 自定义 | **只有 DeepSeek 官方 API** |
+| 画图、改图 | 支持 | **没有** |
+| 视觉智能（相机识图） | 支持 | **没有**（原样交给千问） |
+| 写作工具「撰写」 | 支持 | **没有**（原样交给千问） |
+| 设置页账号名 / 余额 | 支持 | **没有** |
+| 联网搜索 | 支持 | **没有** |
+| 脚本数量 | 5 个 | **2 个**（request、web） |
+| MITM 主机 | 3 个 | **2 个**（qianwen 的两个域名） |
 
-Surge、Loon、Quantumult X、Stash、Shadowrocket 通用：把 Siri 的通用问答和画图改成用你自己的大模型，不需要服务器。
-
-写作工具的「撰写」和视觉智能也一并接管，每一项都能单独开关，关掉的原样交给千问。
-支持 Grok、Claude、GPT、Gemini、DeepSeek，以及 OpenAI 兼容和 Claude 格式的中转，还能添加自己的服务商。
-Grok、ChatGPT、Gemini、Claude、DeepSeek，以及 Responses、Claude 格式的中转可以打开联网搜索，回答附来源卡片。
-Gemini、ChatGPT 和 Grok 可以基于你发来的照片或刚画的图改图。
-
-## 打开方法
-
-装好并开启 MITM 后，打开 iOS 设置 → 千问 → 反馈与申诉，浏览器会直接打开设置面板。
-模型、密钥、提示词和每一项开关都在里面改，Surge、Loon、Stash 也可以在模块 / 插件 / 覆写参数里填。
+精简掉的东西带来两个变化：代码从约 6800 行删到约 3500 行；发送给 Siri 的回答不会再做「画图工具调用」这类处理。
 
 ## 安装
 
-先开启 MITM 并信任证书，再按你用的工具安装。
+**先开启 HTTPS 解密并信任证书**（Shadowrocket：底部「配置」→ 当前配置文件右边的 ⓘ →「HTTPS 解密」→ 打开，生成证书并安装；再到系统设置 → 通用 → 关于本机 → 证书信任设置里打开）。装完模块后 MITM 主机名会自动加上这两个：
 
-### Surge/Egern 模块
+```
+prod-yabuli.qianwen.com
+oauth2-open.qianwen.com
+```
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.sgmodule
+然后在 Shadowrocket 里 **配置 → 模块 → 右上角 ＋ → 添加模块**，粘贴：
 
-### Loon 插件
+```
+https://raw.githubusercontent.com/halcalvin/siri-llm/main/Siri.DeepSeek.sgmodule
+```
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx
+下载后打开「Siri 换脑 · DeepSeek 自用版」的开关。需要 Shadowrocket 2.2.78 及以上。
 
-### Quantumult X 远程重写
+**填 DeepSeek 的 Key**：手机 设置 → 千问 → 反馈与申诉，会打开这个模块的设置面板（不再是千问的申诉页）。在「模型」处填：
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.quanx.conf
+- **API Key**：到 platform.deepseek.com → API keys 创建（`sk-...`）。必须是开放平台的 API Key，网页版会员不行；账户要有余额。
+- **模型**：默认 `deepseek-flash`，可改成你账号能用的模型名。
+- 最多等待、系统提示词按需改。
+- 点「测试连接」→ 成功 → 点「保存」。
 
-### Stash 覆写
+**验证**：唤醒 Siri 说「问千问，用一句话介绍你自己」（必须带「问千问」或「让千问」）。回答风格变了，就说明生效了。设置面板的「最近请求」也能看到刚才那条。
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.stoverride
+卸载：小火箭 配置 → 模块 里关掉开关，删掉模块；再删掉 HTTPS 解密证书（或关掉 HTTPS 解密）。
 
-覆写参数需要 Stash 5.0 及以上。
+## 工作原理
 
-### Shadowrocket 模块
+模块拦截 `prod-yabuli.qianwen.com` 上 `/v1/sessions/responses` 及 `/v1/sessions/<会话号>/responses` 的请求，
+读取用户的话（去掉开头「嘿 Siri，问千问」这类唤起说法），把文字发给 `https://api.deepseek.com/chat/completions`，
+拿到回答后按千问的 SSE 事件格式一次性交回给 Siri。请求不会再转发给千问。全部在手机本地处理，不需要服务器。
 
-https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.shadowrocket.sgmodule
+- 只有 User-Agent 以 `Siri` 开头的请求会被接管；`WritingTools` / `VisualIntelligence` 等请求原样放行。
+- 追问：模块把上一轮对话存在本机（最多 6 段、每段 24 条消息、2.4 万字，1 小时过期），下一句接着用。
+- 系统提示词默认来自本项目的 `src/config.mjs`，每次请求自动在末尾附上手机上的当前时间（含农历）。
+- DeepSeek 请求带了 `thinking: {type: "disabled"}`，不等待思考，回答会和 `deepseek-chat` 一样直接给出。
+- 当前只支持文字：Siri 对话里的图片会被替换成「看不到图片」的占位说明。
+- 不联网搜索：问天气、新闻这类问题，模型可能凭旧知识回答，可能不准。
 
-脚本用 WebView 引擎，需要 Shadowrocket 2.2.78 及以上。
+## 设置面板
 
-Surge 和 Stash 的脚本默认一天更新一次，想马上用新版，在工具里手动更新。
+设置存在 Shadowrocket 的本地存储里，键名和上游区分开（`SiriDS_Settings`）。
 
-参数、画图、自定义服务商等见[使用说明](docs/USAGE.md)，自己构建见[开发说明](docs/DEVELOPMENT.md)。
+- 入口：设置 → 千问 → 反馈与申诉；或者直接访问 `https://oauth2-open.qianwen.com/gateway/oauth/banned`（需要小火箭在运行、模块和 HTTPS 解密已开）。
+- 页面：当前是否配置好、API Key 是否已填（只显示首尾）、模型、最多等待、系统提示词、测试连接结果、成功 / 失败次数、最近 6 条请求。
+- 「测试连接」用的只是还没保存的草稿；要保存才生效。保存后不用重启 Siri。
+- 密钥只进不出：页面和接口不会把已保存的 Key 发回来，只显示 `sk-a…wxyz` 这样的首尾。
+- 面板入口链接带两小时有效的访问令牌；接口只接受同站 POST + 正确令牌。
 
-> 真机验证过：Surge 和 Loon 的文字回答，视觉智能；续聊和 Gemini 画图的写法由 [@Rabbit-Spec](https://github.com/Rabbit-Spec) 在 iOS 和 Mac 上测试过；Quantumult X 的远程重写导入由 [@macdaox](https://github.com/macdaox) 在真机上测试过。
-> Shadowrocket 没有官方的模块文档，写法依据官方更新日志和 [@lijedi](https://github.com/lijedi) 在真机上跑通的配置；[@find-deer-by-dust](https://github.com/find-deer-by-dust) 在 2.2.93、iOS 27.3 上实测，Siri 对话、写作工具、视觉智能、设置页账号名、画图、自定义提示词都被接管，DeepSeek 的余额和联网搜索正常。
-> 其余的 Quantumult X 导入之后的运行，以及 Stash 没在真机上用过，依据抓包、官方文档和自动测试编写；设置面板换了新界面，还没有在真机上看过。
+## 目录
 
-## 免责声明
+```
+Siri.DeepSeek.sgmodule  Shadowrocket 模块（生成物）
+dist/                   两个打包好的脚本（生成物）
+src/                    源码
+test/                   测试（node:test）
+build.mjs / bundle-options.mjs
+```
 
-本项目仅供学习交流使用，请在合法合规的前提下使用。
-与千问及其关联公司无关，使用产生的任何后果由使用者自行承担。
+改代码后：`npm ci && npm test && npm run build`。
+构建默认把脚本地址写成 `https://raw.githubusercontent.com/halcalvin/siri-llm/main/...`；要换仓库前缀可设 `REPO_BASE`。
+`dist/` 和 `Siri.DeepSeek.sgmodule` 是生成物，也需要一起提交（手机直接从 GitHub 的 raw 地址下载）。
 
-## License
+## 许可
 
-[MIT license](LICENSE)
+MIT。原项目 © 2026 baby (Yu9191)，派生文件保留原 LICENSE。脚本里打包了 [@nsnanocat/util](https://github.com/NSNanoCat/util)（Apache-2.0），见 [NOTICE](NOTICE)。
 
-脚本里打包了 [@nsnanocat/util](https://github.com/NSNanoCat/util)（Apache-2.0），见 [NOTICE](NOTICE)。
-
-## 致谢
-
-感谢所有贡献者：
-
-<a href="https://github.com/imbbbbb"><img src="https://avatars.githubusercontent.com/u/69034385?v=4&s=96" width="48" height="48" alt="imbbbbb" title="imbbbbb"></a> <a href="https://github.com/githubdulong"><img src="https://avatars.githubusercontent.com/u/59136159?v=4&s=96" width="48" height="48" alt="githubdulong" title="githubdulong"></a> <a href="https://github.com/Rabbit-Spec"><img src="https://avatars.githubusercontent.com/u/59154499?v=4&s=96" width="48" height="48" alt="Rabbit-Spec" title="Rabbit-Spec"></a> <a href="https://github.com/macdaox"><img src="https://avatars.githubusercontent.com/u/51317376?v=4&s=96" width="48" height="48" alt="macdaox" title="macdaox"></a> <a href="https://github.com/leozvc"><img src="https://avatars.githubusercontent.com/u/1546505?v=4&s=96" width="48" height="48" alt="leozvc" title="leozvc"></a> <a href="https://github.com/lijedi"><img src="https://avatars.githubusercontent.com/u/28985632?v=4&s=96" width="48" height="48" alt="lijedi" title="lijedi"></a> <a href="https://github.com/shine1973"><img src="https://avatars.githubusercontent.com/u/93022214?v=4&s=96" width="48" height="48" alt="shine1973" title="shine1973"></a> <a href="https://github.com/flipped0119"><img src="https://avatars.githubusercontent.com/u/46236786?v=4&s=96" width="48" height="48" alt="flipped0119" title="flipped0119"></a> <a href="https://github.com/BlankShuvi"><img src="https://avatars.githubusercontent.com/u/117816152?v=4&s=96" width="48" height="48" alt="BlankShuvi" title="BlankShuvi"></a> <a href="https://github.com/yilee"><img src="https://avatars.githubusercontent.com/u/1199388?v=4&s=96" width="48" height="48" alt="yilee" title="yilee"></a> <a href="https://github.com/find-deer-by-dust"><img src="https://avatars.githubusercontent.com/u/87820959?v=4&s=96" width="48" height="48" alt="find-deer-by-dust" title="find-deer-by-dust"></a> <a href="https://github.com/TFOjojo"><img src="https://avatars.githubusercontent.com/u/279183633?v=4&s=96" width="48" height="48" alt="TFOjojo" title="TFOjojo"></a> <a href="https://github.com/NSRingo"><img src="https://avatars.githubusercontent.com/u/182791244?v=4&s=96" width="48" height="48" alt="NSRingo" title="NSRingo"></a> <a href="https://github.com/52Lxcloud"><img src="https://avatars.githubusercontent.com/u/48159191?v=4&s=96" width="48" height="48" alt="52Lxcloud" title="52Lxcloud"></a> <a href="https://github.com/xuhl945"><img src="https://avatars.githubusercontent.com/u/144526205?v=4&s=96" width="48" height="48" alt="xuhl945" title="xuhl945"></a> <a href="https://github.com/HankGrimm"><img src="https://avatars.githubusercontent.com/u/87528983?v=4&s=96" width="48" height="48" alt="HankGrimm" title="HankGrimm"></a> <a href="https://github.com/XueCL-lionger"><img src="https://avatars.githubusercontent.com/u/74045491?v=4&s=96" width="48" height="48" alt="XueCL-lionger" title="XueCL-lionger"></a> <a href="https://github.com/Gary4j"><img src="https://avatars.githubusercontent.com/u/20528134?v=4&s=96" width="48" height="48" alt="Gary4j" title="Gary4j"></a>
-
-- [@imbbbbb](https://github.com/imbbbbb)：提供了情感支持和精神鼓励。
-- [@githubdulong](https://github.com/githubdulong)（MuTu）：SirilLM 组织的创建者。
-- [@Rabbit-Spec](https://github.com/Rabbit-Spec)：提交了续聊、Gemini 原生画图和断流重试的修复，重做了设置面板的界面，并在 iOS 和 Mac 上测试。
-- [@macdaox](https://github.com/macdaox)：提交了 Quantumult X 远程重写导入报错的修复（去掉配置文件的段头），并在真机上测试。
-- [@leozvc](https://github.com/leozvc)：提交了 Shadowrocket 的支持（专用模块、存储删除和平台识别）。
-- [@lijedi](https://github.com/lijedi)：提供了小火箭真机跑通文字问答的配置（WebView 引擎、读请求体），脚本引擎的写法参照了它。
-- [@shine1973](https://github.com/shine1973)：提交了 DeepSeek 联网搜索和来源引用卡片的实现。
-- [@flipped0119](https://github.com/flipped0119)：提交了中转的 Responses 格式、Responses 与 Claude 格式的联网搜索，以及 gpt-image 画图默认 JPEG，并在自己的中转上测试。
-- [@BlankShuvi](https://github.com/BlankShuvi)：提交了基于原图改图（Gemini、ChatGPT、Grok）、连续改图、视觉智能的联网搜索、联网与画图的自动切换和思考强度设置，并在 Gemini 上用真实接口测试。
-- [@yilee](https://github.com/yilee)：提交了填写完整对话接口地址时绘图路径的修复。
-- [@find-deer-by-dust](https://github.com/find-deer-by-dust)：在 Shadowrocket 2.2.93、iOS 27.3 的真机上测试了各项功能，并反馈了账号名刷新和更新模块后失效的问题。
-- [@TFOjojo](https://github.com/TFOjojo)：用 DeepSeek 的真实接口测出联网搜索和画图同发的限制，并提出了改进建议。
-- [@NSRingo](https://github.com/NSRingo)：让作者充满了动力。
-- [@52Lxcloud](https://github.com/52Lxcloud)：他比较帅。
-- [@xuhl945](https://github.com/xuhl945)：反馈了 macOS 上证书要信任到系统级的问题。
-- [@HankGrimm](https://github.com/HankGrimm)：补全了开发说明的目录。
-- [@XueCL-lionger](https://github.com/XueCL-lionger)：报告并修复了切换绘图模型后残留思考强度的问题。
-- [@Gary4j](https://github.com/Gary4j)：提交了中转改图和 Sub2API 异步绘图。
-
-由衷感谢点亮 Star 的朋友和所有粉丝，谢谢大家。
+本模块只是把 Siri 的通用问答改到你自己的模型上，与 Apple、千问、DeepSeek 均无关。请自行判断是否符合你所在地的法律、服务条款和隐私要求；对话会发给 DeepSeek。

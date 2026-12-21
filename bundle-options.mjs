@@ -3,20 +3,19 @@ import { readFileSync } from "node:fs";
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
 /**
- * esbuild 打包选项。build.mjs 和测试共用，保证测试跑的就是最终发布的那份代码。
- * 输出到 dist/，每个入口一个文件：SiriLLM.request.js、SiriLLM.account.js、SiriLLM.image.js、SiriLLM.panel.js、SiriLLM.web.js。
+ * esbuild 打包选项（精简自用版）。
+ * 输出到 dist/，只有两个入口：
+ *   SiriLLM.request.js  拦 Siri 对话请求 → 调 DeepSeek → 按千问的格式交回
+ *   SiriLLM.web.js      设置面板（「反馈与申诉」入口、页面、接口）
  */
 export const bundleOptions = {
 	entryPoints: {
 		"SiriLLM.request": "src/request.entry.mjs",
-		"SiriLLM.account": "src/account.entry.mjs",
-		"SiriLLM.image": "src/image.entry.mjs",
-		"SiriLLM.panel": "src/panel.entry.mjs",
 		"SiriLLM.web": "src/web.entry.mjs",
 	},
 	outdir: "dist",
 	bundle: true,
-	// Surge 把脚本当普通脚本执行（不是 ES 模块），所以打成自执行函数
+	// Shadowrocket 把脚本当普通脚本执行（不是 ES 模块），所以打成自执行函数
 	format: "iife",
 	// 取 util 的通用入口，不会带进 Node 专用的 node-fetch
 	platform: "browser",

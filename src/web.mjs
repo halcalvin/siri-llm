@@ -1,7 +1,7 @@
 import { ENTRY_PATH, OAUTH_HOST, PANEL_PATH } from "./constants.mjs";
 import { complete, log, setLogLevel } from "./log.mjs";
 import { headerOf } from "./headers.mjs";
-import { loadArgs } from "./settings.mjs";
+import { readSettings } from "./settings.mjs";
 import { ApiError, handleApi } from "./web-api.mjs";
 import { checkToken, issueToken, randomToken } from "./web-auth.mjs";
 import { pageHeaders, renderNoticePage, renderPanelPage } from "./web-page.mjs";
@@ -82,7 +82,7 @@ async function api(request, action) {
 export async function run() {
 	let target = { kind: "missing" };
 	try {
-		setLogLevel(loadArgs().LogLevel);
+		setLogLevel(readSettings().LogLevel || "WARN");
 		const request = globalThis.$request ?? {};
 		target = route(request.url ?? "");
 		log.debug(`设置面板请求：${request.method} ${target.kind}`);

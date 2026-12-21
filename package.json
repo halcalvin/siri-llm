@@ -1,12 +1,11 @@
 {
-	"name": "siri-llm",
-	"version": "1.7.0",
+	"name": "siri-deepseek-lite",
+	"version": "1.0.0",
 	"private": true,
-	"description": "Surge / Loon / Quantumult X / Stash / Shadowrocket 通用：把 Siri 的通用问答改用你自己的大模型（Grok / Claude / GPT / Gemini / DeepSeek / OpenAI 兼容中转）",
+	"description": "Siri 换脑 · DeepSeek 自用版：只把 Siri 的「问千问」通用问答换成 DeepSeek 的精简 Shadowrocket 模块（基于 SirilLM/siri-llm 精简改造）",
 	"type": "module",
 	"scripts": {
 		"build": "node build.mjs",
-		"dev": "node dev/panel-server.mjs",
 		"test": "node --test \"test/*.test.mjs\""
 	},
 	"engines": {

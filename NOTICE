@@ -1,3 +1,10 @@
+Siri 换脑 · DeepSeek 自用版（halcalvin/siri-llm）是 SirilLM/siri-llm 的 MIT 许可派生作品。
+
+上游项目：https://github.com/SirilLM/siri-llm
+上游作者：baby（Yu9191）
+上游版本：v1.7.0（2026-12-19）
+许可：MIT，全文见 LICENSE
+
 siri-llm 的脚本里打包了下面的第三方代码。
 
 @nsnanocat/util 2.7.5
