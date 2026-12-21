@@ -35,6 +35,8 @@ Gemini、ChatGPT 和 Grok 可以基于你发来的照片或刚画的图改图。
 
 先开启 MITM 并信任证书，再按你用的工具安装。
 
+一步一步的小火箭安装教程（带常见问题）：[docs/TUTORIAL.md](docs/TUTORIAL.md)。
+
 ### Surge/Egern 模块
 
 https://raw.githubusercontent.com/halcalvin/siri-llm/main/Siri.LLM.sgmodule
